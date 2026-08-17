@@ -1,0 +1,155 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Bodoni Moda", Georgia, serif;
+  --font-sans: "DM Sans", system-ui, sans-serif;
+
+  --color-luxury-teal-dark: #0b2b2f;
+  --color-luxury-teal-medium: #114b51;
+  --color-luxury-teal-light: #186870;
+  --color-luxury-teal-accent: #14b8a6;
+  --color-luxury-beige: #f5f0e6;
+  --color-luxury-beige-dark: #dfd8cb;
+  --color-luxury-beige-light: #faf8f5;
+  --color-luxury-ivory: #fdfcfb;
+  --color-luxury-taupe: #8b8070;
+  --color-luxury-gold: #c5a880;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background-color: var(--color-luxury-beige);
+    color: var(--color-luxury-teal-dark);
+    overflow-x: hidden;
+    margin: 0;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: var(--font-serif);
+    font-weight: 700;
+  }
+}
+
+/* Custom Animations & Luxury Elements */
+.text-stroke-gold {
+  -webkit-text-stroke: 1px var(--color-luxury-gold);
+  color: transparent;
+}
+
+/* Remove default layout width constraints for cinematic full-screen layouts */
+#root {
+  width: 100% !important;
+  max-width: 100% !important;
+  margin: 0 !important;
+  text-align: left !important;
+  border-inline: none !important;
+  min-height: 100vh !important;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 5px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f5f0e6;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #114b51;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #14b8a6;
+}
+
+/* Glassmorphism Classes */
+.glass-panel {
+  background: rgba(245, 240, 230, 0.7);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.glass-panel-dark {
+  background: rgba(11, 43, 47, 0.8);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+
+/* Mobile Performance Optimizations */
+@media (max-width: 768px) {
+  .glass-panel {
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+    background: rgba(245, 240, 230, 0.9);
+  }
+
+  .glass-panel-dark {
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    background: rgba(11, 43, 47, 0.95);
+  }
+}
+
+/* Transitions */
+.smooth-transition {
+  transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Image zoom styling */
+.zoom-trigger:hover img {
+  transform: scale(1.08);
+}
+
+/* Luxury Swiper Customization */
+.swiper {
+  padding-bottom: 3rem !important;
+}
+
+/* ── Navigation Buttons (default - hidden, using custom buttons) ── */
+.swiper-button-next,
+.swiper-button-prev {
+  display: none !important;
+}
+
+/* ── Pagination ── Unique Diamond Style ── */
+.swiper-pagination {
+  bottom: 16px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 8px !important;
+}
+
+.swiper-pagination-bullet {
+  background: transparent !important;
+  opacity: 1 !important;
+  width: 8px !important;
+  height: 8px !important;
+  border-radius: 0 !important;
+  border: 1.5px solid rgba(197, 168, 128, 0.4) !important;
+  transform: rotate(45deg) !important;
+  /* Diamond shape */
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1) !important;
+  margin: 0 !important;
+  position: relative !important;
+}
+
+.swiper-pagination-bullet-active {
+  background: var(--color-luxury-gold) !important;
+  border-color: var(--color-luxury-gold) !important;
+  box-shadow: 0 0 10px rgba(197, 168, 128, 0.6) !important;
+  transform: rotate(45deg) scale(1.4) !important;
+  /* Bigger active diamond */
+}
